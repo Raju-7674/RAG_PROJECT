@@ -62,15 +62,16 @@ rag_chain = (
 def ask():
 
     while(True):
-        query = input()
+        query = input("\nAsk a question (or type "q" to exit):\n")
 
+        if query.lower() == "q" :
+            break
+        
         answer = rag_chain.invoke(query)
 
         print(f"Question : {query}")
         print(f"\nAnswer : {answer}\n")
 
-        if ord("q"):
-            break
 
 if __name__ == "__main__" :
     ask()
